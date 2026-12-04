@@ -17,8 +17,8 @@ export const FinanceTracking: React.FC = () => {
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
 
   const [payForm, setPayForm] = useState({
-    studentId: students[0]?.id || 'ZRBC-2026-FR-001',
-    amount: 350,
+    studentId: students[0]?.id || 'ZRBC-IT-001',
+    amount: 120,
     currency: 'EUR',
     method: 'Stripe / Card Token' as any,
     reference: `STR-PAY-${Date.now().toString().slice(-4)}`,
@@ -77,7 +77,9 @@ export const FinanceTracking: React.FC = () => {
 
         <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-1 shadow-lg">
           <span className="text-[10px] text-slate-400 uppercase font-mono">Total Collected (EUR / GBP)</span>
-          <div className="text-2xl font-black text-slate-100">€41,650.00</div>
+          <div className="text-2xl font-black text-slate-100">
+            €{students.reduce((acc, s) => acc + (s.amountPaid || 0), 0).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+          </div>
           <div className="text-[10px] text-slate-400">Reconciled in General Secretariat</div>
         </div>
 

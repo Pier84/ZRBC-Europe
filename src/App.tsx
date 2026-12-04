@@ -1,108 +1,105 @@
 import React, { useState } from 'react';
-import { AppProvider } from './context/AppContext';
+import { AppProvider, useApp } from './context/AppContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { ZoomModal } from './components/ZoomModal';
+import { ChangePasswordModal } from './components/auth/ChangePasswordModal';
 
-// Public Website Views
+// Redesigned Views
 import { PublicHome } from './components/public/PublicHome';
 import { PublicProgramme } from './components/public/PublicProgramme';
+import { PublicMaterials } from './components/public/PublicMaterials';
+import { PublicStudentsRoster } from './components/public/PublicStudentsRoster';
 import { PublicAdmissions } from './components/public/PublicAdmissions';
-import { PublicCountries } from './components/public/PublicCountries';
-import { PublicAbout } from './components/public/PublicAbout';
 import { PublicContact } from './components/public/PublicContact';
-
-// Internal Portal Shell & Components
-import { PortalLayout } from './components/portal/PortalLayout';
-import { DirectionDashboard } from './components/portal/DirectionDashboard';
-import { StudentManagement } from './components/portal/StudentManagement';
-import { CountryManagement } from './components/portal/CountryManagement';
-import { LMSLearningPortal } from './components/portal/LMSLearningPortal';
-import { AttendanceModule } from './components/portal/AttendanceModule';
-import { TranslationWorkflow } from './components/portal/TranslationWorkflow';
-import { DocumentRepository } from './components/portal/DocumentRepository';
-import { ExamsAndCertificates } from './components/portal/ExamsAndCertificates';
-import { FinanceTracking } from './components/portal/FinanceTracking';
-import { GovernanceAndMeetings } from './components/portal/GovernanceAndMeetings';
-import { AuditAndSecurity } from './components/portal/AuditAndSecurity';
+import { EspaceInscrits } from './components/portal/EspaceInscrits';
 
 function MainApp() {
   const [currentView, setCurrentView] = useState<string>('home');
-  const [isPortalView, setIsPortalView] = useState<boolean>(true);
-  const [activeTab, setActiveTab] = useState<string>('dashboard');
+  const [isZoomModalOpen, setIsZoomModalOpen] = useState<boolean>(false);
 
-  const renderPortalContent = () => {
-    switch (activeTab) {
-      case 'dashboard':
-        return <DirectionDashboard setActiveTab={setActiveTab} />;
-      case 'students':
-        return <StudentManagement />;
-      case 'country':
-        return <CountryManagement />;
-      case 'lms':
-        return <LMSLearningPortal />;
-      case 'attendance':
-        return <AttendanceModule />;
-      case 'translation':
-        return <TranslationWorkflow />;
-      case 'documents':
-        return <DocumentRepository />;
-      case 'exams':
-        return <ExamsAndCertificates />;
-      case 'finance':
-        return <FinanceTracking />;
-      case 'governance':
-        return <GovernanceAndMeetings />;
-      case 'audit':
-        return <AuditAndSecurity />;
-      default:
-        return <DirectionDashboard setActiveTab={setActiveTab} />;
-    }
-  };
+  const { currentUser, isChangePasswordOpen, setIsChangePasswordOpen } = useApp();
 
-  const renderPublicContent = () => {
+  const renderCurrentView = () => {
     switch (currentView) {
       case 'home':
-        return <PublicHome setCurrentView={setCurrentView} setIsPortalView={setIsPortalView} />;
+        return (
+          <PublicHome
+            setCurrentView={setCurrentView}
+            onOpenZoomModal={() => setIsZoomModalOpen(true)}
+            onOpenAuthModal={() => setCurrentView('espace')}
+          />
+        );
       case 'programme':
-        return <PublicProgramme setCurrentView={setCurrentView} />;
+        return (
+          <PublicProgramme
+            setCurrentView={setCurrentView}
+            onOpenZoomModal={() => setIsZoomModalOpen(true)}
+          />
+        );
+      case 'materiel':
+        return <PublicMaterials />;
+      case 'inscrits':
+        return <PublicStudentsRoster onOpenAuthModal={() => setCurrentView('espace')} />;
       case 'admissions':
-        return <PublicAdmissions setCurrentView={setCurrentView} />;
-      case 'countries':
-        return <PublicCountries setCurrentView={setCurrentView} />;
-      case 'about':
-        return <PublicAbout />;
+        return (
+          <PublicAdmissions
+            setCurrentView={setCurrentView}
+            onOpenAuthModal={() => setCurrentView('espace')}
+          />
+        );
       case 'contact':
         return <PublicContact />;
+      case 'espace':
+        return (
+          <EspaceInscrits
+            onOpenZoomModal={() => setIsZoomModalOpen(true)}
+          />
+        );
       default:
-        return <PublicHome setCurrentView={setCurrentView} setIsPortalView={setIsPortalView} />;
+        return (
+          <PublicHome
+            setCurrentView={setCurrentView}
+            onOpenZoomModal={() => setIsZoomModalOpen(true)}
+            onOpenAuthModal={() => setCurrentView('espace')}
+          />
+        );
     }
   };
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950">
+      {/* Top Navbar */}
       <Navbar
         currentView={currentView}
         setCurrentView={setCurrentView}
-        isPortalView={isPortalView}
-        setIsPortalView={setIsPortalView}
+        onOpenZoomModal={() => setIsZoomModalOpen(true)}
+        onOpenAuthModal={() => setCurrentView('espace')}
       />
 
-      <div className="flex-1">
-        {isPortalView ? (
-          <PortalLayout activeTab={activeTab} setActiveTab={setActiveTab}>
-            {renderPortalContent()}
-          </PortalLayout>
-        ) : (
-          <main className="min-h-[calc(100vh-200px)]">
-            {renderPublicContent()}
-          </main>
-        )}
-      </div>
+      {/* Main Content Area */}
+      <main className="flex-1">
+        {renderCurrentView()}
+      </main>
 
-      <Footer setCurrentView={(view) => {
-        setIsPortalView(false);
-        setCurrentView(view);
-      }} />
+      {/* Institutional Footer */}
+      <Footer
+        setCurrentView={setCurrentView}
+        onOpenZoomModal={() => setIsZoomModalOpen(true)}
+      />
+
+      {/* Instant Direct Zoom Session Modal */}
+      <ZoomModal
+        isOpen={isZoomModalOpen}
+        onClose={() => setIsZoomModalOpen(false)}
+      />
+
+      {/* Password Reset Modal for Students / First Login */}
+      <ChangePasswordModal
+        isOpen={isChangePasswordOpen}
+        onClose={() => setIsChangePasswordOpen(false)}
+        isFirstLogin={currentUser?.mustChangePassword}
+      />
     </div>
   );
 }
@@ -114,4 +111,3 @@ export default function App() {
     </AppProvider>
   );
 }
-

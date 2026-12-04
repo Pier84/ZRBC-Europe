@@ -1,227 +1,209 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { LanguageSelector } from './LanguageSelector';
-import { RoleSwitcherModal } from './RoleSwitcherModal';
-import { ROLES_LIST } from '../data/mockData';
-import { Shield, BookOpen, GraduationCap, Menu, X, LogIn, LayoutDashboard, ChevronRight } from 'lucide-react';
+import {
+  Video,
+  FolderOpen,
+  Users,
+  Menu,
+  X,
+  Lock,
+  User,
+  LogOut,
+  GraduationCap,
+  Shield,
+  BookOpen,
+} from 'lucide-react';
 
 interface NavbarProps {
   currentView: string;
   setCurrentView: (view: string) => void;
-  isPortalView: boolean;
-  setIsPortalView: (inPortal: boolean) => void;
+  onOpenZoomModal: () => void;
+  onOpenAuthModal: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   currentView,
   setCurrentView,
-  isPortalView,
-  setIsPortalView,
+  onOpenZoomModal,
+  onOpenAuthModal,
 }) => {
-  const { t, currentRole } = useApp();
-  const [isRoleModalOpen, setIsRoleModalOpen] = useState(false);
+  const { t, currentUser, logout, totalCohortCount } = useApp();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const currentRoleMeta = ROLES_LIST.find((r) => r.role === currentRole) || ROLES_LIST[0];
-
-  const publicNavItems = [
+  const navItems = [
     { id: 'home', label: t('navHome') },
     { id: 'programme', label: t('navProgramme') },
+    { id: 'materiel', label: t('navMaterials') },
+    { id: 'inscrits', label: `${t('navStudents')} (${totalCohortCount})` },
     { id: 'admissions', label: t('navAdmissions') },
-    { id: 'countries', label: t('navCountries') },
-    { id: 'about', label: t('navAbout') },
     { id: 'contact', label: t('navContact') },
   ];
 
   return (
-    <>
-      <header className="sticky top-0 z-40 w-full border-b border-slate-800 bg-slate-950/95 backdrop-blur shadow-lg">
-        {/* Top European Governance Banner */}
-        <div className="bg-gradient-to-r from-amber-950/90 via-slate-900 to-amber-950/90 border-b border-amber-900/40 px-4 py-1 text-[11px] text-slate-300">
-          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 font-medium">
-              <span className="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span className="text-amber-300 font-bold">{t('shortName')}</span>
-              <span className="text-slate-400 hidden md:inline">|</span>
-              <span className="hidden sm:inline text-slate-300">{t('hqText')}</span>
-            </div>
+    <header className="sticky top-0 z-40 w-full border-b border-slate-800 bg-slate-950/95 backdrop-blur shadow-xl">
+      {/* Top Institutional Bar */}
+      <div className="bg-gradient-to-r from-amber-950/90 via-slate-950 to-amber-950/90 border-b border-amber-900/30 px-4 py-1.5 text-[11px] text-slate-300">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span className="font-extrabold text-amber-300 tracking-wide">
+              ZRBC EUROPE
+            </span>
+            <span className="text-slate-600 hidden sm:inline">•</span>
+            <span className="text-slate-300 hidden sm:inline">
+              Siège Central : Via Trecella, 24 — 20062 Cassano D'Adda (Milano), Italie — Direction : Bishop Njila Pierick
+            </span>
+          </div>
 
-            <div className="flex items-center gap-3">
-              {/* Role Switcher Button */}
-              <button
-                onClick={() => setIsRoleModalOpen(true)}
-                className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold border transition-colors ${currentRoleMeta.badgeColor}`}
-                title="Click to switch simulated role & governance scope"
-              >
-                <Shield className="h-3 w-3" />
-                <span>{currentRoleMeta.title}</span>
-                <span className="text-[9px] opacity-75 font-mono">({currentRoleMeta.scope})</span>
-              </button>
-
-              {/* Language Selector */}
-              <LanguageSelector compact />
-            </div>
+          <div className="flex items-center gap-4">
+            {currentUser ? (
+              <div className="flex items-center gap-2">
+                <span className="text-emerald-400 font-bold flex items-center gap-1 text-[11px]">
+                  <User className="h-3 w-3" />
+                  {currentUser.name}
+                </span>
+                <button
+                  onClick={logout}
+                  className="text-rose-400 hover:text-rose-300 font-semibold text-[10px] underline ml-1"
+                >
+                  Déconnexion
+                </button>
+              </div>
+            ) : (
+              <span className="text-slate-400 hidden md:inline text-[10px]">
+                Promotion 2026 : {totalCohortCount} étudiants inscrits
+              </span>
+            )}
+            <LanguageSelector compact />
           </div>
         </div>
+      </div>
 
-        {/* Main Navbar */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex h-16 items-center justify-between gap-4">
-            {/* Logo & Brand */}
-            <div
-              className="flex items-center gap-3 cursor-pointer group"
-              onClick={() => {
-                setIsPortalView(false);
-                setCurrentView('home');
-              }}
+      {/* Main Navbar */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex h-18 items-center justify-between gap-4">
+          {/* Logo Brand */}
+          <div
+            onClick={() => setCurrentView('home')}
+            className="flex items-center gap-3.5 cursor-pointer group py-2"
+          >
+            <div className="h-11 w-11 rounded-2xl bg-gradient-to-br from-amber-500 via-amber-600 to-amber-700 flex items-center justify-center text-slate-950 font-black text-lg shadow-lg shadow-amber-500/25 group-hover:scale-105 transition-transform border border-amber-300/40">
+              ZR
+            </div>
+            <div>
+              <div className="text-base sm:text-lg font-black tracking-tight text-slate-100 group-hover:text-amber-300 transition-colors leading-tight">
+                ZRBC EUROPE
+              </div>
+              <div className="text-[10px] sm:text-[11px] font-medium text-slate-400 tracking-wider">
+                Zion Raju International Bible College
+              </div>
+            </div>
+          </div>
+
+          {/* Desktop Nav Links */}
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => setCurrentView(item.id)}
+                className={`px-3 py-2 rounded-xl text-xs font-bold transition-all ${
+                  currentView === item.id
+                    ? 'text-amber-400 bg-amber-500/10 border border-amber-500/30 shadow-sm'
+                    : 'text-slate-300 hover:text-slate-100 hover:bg-slate-900'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
+
+          {/* Action CTAs */}
+          <div className="hidden sm:flex items-center gap-2.5">
+            {/* Live Zoom Button */}
+            <button
+              onClick={onOpenZoomModal}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-xs font-black shadow-md shadow-amber-500/20 transition-all transform hover:-translate-y-0.5"
             >
-              <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-slate-950 font-black shadow-md shadow-amber-500/20 group-hover:scale-105 transition-transform">
-                <GraduationCap className="h-6 w-6" />
-              </div>
-              <div>
-                <div className="text-xs sm:text-sm font-extrabold text-slate-100 tracking-tight flex items-center gap-1.5">
-                  ZRBC EUROPE
-                  <span className="text-[10px] uppercase font-bold text-amber-400 bg-amber-950/80 px-1.5 py-0.2 rounded border border-amber-800">
-                    2026
-                  </span>
-                </div>
-                <div className="text-[10px] text-slate-400 font-medium truncate max-w-[220px] sm:max-w-xs md:max-w-md">
-                  Zion Raju International Pentecostal Bible College
-                </div>
-              </div>
-            </div>
+              <Video className="h-4 w-4" />
+              <span>Direct Zoom</span>
+            </button>
 
-            {/* Desktop Navigation Links */}
-            {!isPortalView && (
-              <nav className="hidden lg:flex items-center gap-1">
-                {publicNavItems.map((item) => (
-                  <button
-                    key={item.id}
-                    onClick={() => {
-                      setIsPortalView(false);
-                      setCurrentView(item.id);
-                    }}
-                    className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors ${
-                      currentView === item.id
-                        ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
-                        : 'text-slate-300 hover:text-slate-100 hover:bg-slate-800/60'
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </nav>
-            )}
-
-            {/* View Switcher CTA Buttons */}
-            <div className="hidden sm:flex items-center gap-2">
-              {isPortalView ? (
-                <button
-                  onClick={() => setIsPortalView(false)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-bold text-slate-200 hover:bg-slate-800 transition-colors"
-                >
-                  <BookOpen className="h-3.5 w-3.5 text-amber-400" />
-                  {t('backToWebsite')}
-                </button>
+            {/* Portal / Account Button */}
+            <button
+              onClick={() => setCurrentView('espace')}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-bold transition-all ${
+                currentView === 'espace'
+                  ? 'border-amber-500 bg-amber-500 text-slate-950'
+                  : 'border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200'
+              }`}
+            >
+              {currentUser ? (
+                <>
+                  <User className="h-4 w-4 text-emerald-400" />
+                  <span>Mon Espace</span>
+                </>
               ) : (
-                <button
-                  onClick={() => setIsPortalView(true)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500 bg-amber-600 px-3.5 py-1.5 text-xs font-bold text-slate-950 hover:bg-amber-500 transition-colors shadow-md shadow-amber-600/20"
-                >
-                  <LayoutDashboard className="h-3.5 w-3.5" />
-                  {t('portalDashboard')}
-                </button>
+                <>
+                  <Lock className="h-4 w-4 text-amber-400" />
+                  <span>Espace Inscrits</span>
+                </>
               )}
+            </button>
+          </div>
 
-              {!isPortalView && (
-                <button
-                  onClick={() => {
-                    setIsPortalView(false);
-                    setCurrentView('admissions');
-                  }}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-bold text-amber-300 hover:bg-slate-700 transition-colors"
-                >
-                  <LogIn className="h-3.5 w-3.5" />
-                  {t('applyNow')}
-                </button>
-              )}
-            </div>
-
-            {/* Mobile Menu Toggle */}
+          {/* Mobile Menu Button */}
+          <div className="flex sm:hidden items-center gap-2">
+            <button
+              onClick={onOpenZoomModal}
+              className="p-2 rounded-xl bg-amber-500 text-slate-950 font-bold"
+              title="Cours Zoom"
+            >
+              <Video className="h-5 w-5" />
+            </button>
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+              className="p-2 rounded-xl border border-slate-800 bg-slate-900 text-slate-300 hover:text-slate-100"
             >
-              {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
+      </div>
 
-        {/* Mobile Navigation Drawer */}
-        {isMobileMenuOpen && (
-          <div className="lg:hidden border-t border-slate-800 bg-slate-950 px-4 py-3 space-y-2">
-            {!isPortalView ? (
-              <div className="grid grid-cols-2 gap-1.5">
-                {publicNavItems.map((item) => (
-                  <button
-                    key={item.id}
-                    onClick={() => {
-                      setIsPortalView(false);
-                      setCurrentView(item.id);
-                      setIsMobileMenuOpen(false);
-                    }}
-                    className={`text-left px-3 py-2 text-xs font-semibold rounded-md ${
-                      currentView === item.id
-                        ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
-                        : 'text-slate-300 hover:bg-slate-800'
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <div className="text-xs text-amber-300 font-semibold mb-2">
-                Currently in Authenticated Secure Portal
-              </div>
-            )}
-
-            <div className="border-t border-slate-800 pt-3 flex flex-col gap-2">
-              <button
-                onClick={() => {
-                  setIsPortalView(!isPortalView);
-                  setIsMobileMenuOpen(false);
-                }}
-                className="w-full text-center rounded-lg bg-amber-600 px-4 py-2 text-xs font-bold text-slate-950 flex items-center justify-center gap-2"
-              >
-                {isPortalView ? (
-                  <>
-                    <BookOpen className="h-4 w-4" /> Switch to Public Website
-                  </>
-                ) : (
-                  <>
-                    <LayoutDashboard className="h-4 w-4" /> Enter Secure Back-Office Portal
-                  </>
-                )}
-              </button>
-
-              <button
-                onClick={() => {
-                  setIsRoleModalOpen(true);
-                  setIsMobileMenuOpen(false);
-                }}
-                className="w-full text-center rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-semibold text-slate-200 flex items-center justify-center gap-2"
-              >
-                <Shield className="h-4 w-4 text-amber-400" />
-                Change Identity Role ({currentRoleMeta.title})
-              </button>
-            </div>
+      {/* Mobile Drawer */}
+      {isMobileMenuOpen && (
+        <div className="sm:hidden border-t border-slate-800 bg-slate-950 p-4 space-y-2 animate-fade-in">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => {
+                setCurrentView(item.id);
+                setIsMobileMenuOpen(false);
+              }}
+              className={`w-full text-left px-4 py-2.5 rounded-xl text-xs font-bold ${
+                currentView === item.id
+                  ? 'bg-amber-500 text-slate-950'
+                  : 'text-slate-300 hover:bg-slate-900'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+          <div className="pt-3 border-t border-slate-800 space-y-2">
+            <button
+              onClick={() => {
+                setCurrentView('espace');
+                setIsMobileMenuOpen(false);
+              }}
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-slate-700 bg-slate-900 text-slate-200 font-bold text-xs"
+            >
+              <Lock className="h-4 w-4 text-amber-400" />
+              <span>{currentUser ? 'Mon Espace Personnel' : 'Espace Inscrits / Connexion'}</span>
+            </button>
           </div>
-        )}
-      </header>
-
-      {/* Role Switcher Modal */}
-      <RoleSwitcherModal isOpen={isRoleModalOpen} onClose={() => setIsRoleModalOpen(false)} />
-    </>
+        </div>
+      )}
+    </header>
   );
 };

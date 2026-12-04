@@ -182,7 +182,7 @@ export const ExamsAndCertificates: React.FC = () => {
                 ZION RAJU INTERNATIONAL PENTECOSTAL BIBLE COLLEGE - EUROPE
               </h2>
               <p className="text-xs font-mono text-amber-400 font-bold">
-                EUROPEAN HEADQUARTERS: ITALY • CENTRAL ACADEMIC CERTIFICATE
+                EUROPEAN HEADQUARTERS: MILAN (CASSANO D&apos;ADDA), ITALY • CENTRAL ACADEMIC CERTIFICATE
               </p>
             </div>
 
@@ -200,7 +200,7 @@ export const ExamsAndCertificates: React.FC = () => {
             {/* Verification Footer */}
             <div className="border-t border-slate-800 pt-6 grid grid-cols-3 gap-4 items-center text-left text-[10px] text-slate-400">
               <div>
-                <strong className="block text-slate-200">Rev. Dr. Samuel Raju</strong>
+                <strong className="block text-slate-200">Bishop Njila Pierick</strong>
                 European Director
               </div>
 

@@ -37,11 +37,14 @@ export interface RoleInfo {
 export interface CountryData {
   id: string; // ISO code e.g. "IT", "FR"
   name: string;
+  flag?: string;
   coordinatorName: string;
   coordinatorEmail: string;
   studentsCount: number;
   confirmedCount: number;
   paidCount: number;
+  partialCount?: number;
+  pendingCount?: number;
   paymentRate: number; // percentage e.g. 93
   attendanceRate: number; // percentage e.g. 81
   translationReadiness: number; // percentage e.g. 92
@@ -51,27 +54,67 @@ export interface CountryData {
 }
 
 export interface Student {
-  id: string; // e.g. "ZRBC-2026-FR-001"
+  id: string; // e.g. "ZRBC-FR-001"
+  username: string; // Login username e.g. "ZRBC-FR-001"
   userId: string;
   firstName: string;
   lastName: string;
+  fullName?: string;
   email: string;
   phone: string;
   countryId: string;
+  countryName?: string;
   localCentre: string;
   preferredLanguage: LanguageCode;
   cohort: string;
-  admissionStatus: 'pending' | 'confirmed' | 'rejected' | 'graduated';
+  obiettivo?: string; // "Diploma" | "Bachelor" | ""
+  admissionStatus: 'pending' | 'confirmed' | 'rejected' | 'graduated' | 'withdrawn';
   registrationDate: string;
-  
-  // Financial
+
+  // Demographic & Personal Details (from application dossier)
+  dateOfBirth?: string;
+  gender?: string;
+  nationality?: string;
+  maritalStatus?: string;
+  occupation?: string;
+  permanentAddress?: string;
+
+  // Educational & Ministerial Background
+  educationalQualification?: string;
+  institution?: string;
+  graduationYear?: string;
+  gradeDivision?: string;
+  churchAffiliation?: string;
+  pastor?: string;
+  baptismDate?: string;
+  testimony?: string;
+  ministryInvolvement?: string;
+  priorBiblicalTraining?: string;
+  priorTrainingDetails?: string;
+  motivation?: string;
+  healthNotes?: string;
+  declarationAccepted?: boolean;
+  signatureName?: string;
+
+  // Administrative Confirmation & Comments
+  emailConfirmation?: string; // Raw value: "Yes" | "Prima rata" | "2 rate" | ""
+  emailConfirmed?: boolean;
+  paymentRawStatus?: string; // Raw value: "Yes" | "Prima rata" | "2 rate" | ""
+  comments?: string;
+
+  // Financial & Tranches
   feeAmount: number;
   amountPaid: number;
   currency: string;
   paymentStatus: 'paid' | 'partial' | 'pending';
+  paymentPlan?: string; // e.g. "Pagamento 2 rate", "Pagamento 3 rate", "Saldo Unico"
+  paymentTerms?: string; // Administrative description
+  tranche1?: boolean;
+  tranche2?: boolean;
+  tranche3?: boolean;
   paymentDate?: string;
   paymentReference?: string;
-  
+
   // Academic
   attendancePercentage: number;
   enrolledCourses: string[];
@@ -79,8 +122,9 @@ export interface Student {
   academicValidated: boolean;
   certificateIssued: boolean;
   certificateId?: string;
-  
-  // Consent
+
+  // Credentials & Consent
+  mustChangePassword?: boolean;
   gdprConsent: boolean;
 }
 

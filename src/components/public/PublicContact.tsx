@@ -33,16 +33,21 @@ export const PublicContact: React.FC = () => {
           <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6 space-y-4 shadow-xl">
             <h3 className="text-base font-bold text-slate-100 flex items-center gap-2">
               <Building2 className="h-5 w-5 text-amber-400" />
-              European Headquarters (Italy)
+              European Headquarters (Milan, Italy)
             </h3>
 
             <div className="space-y-3 text-xs text-slate-300">
+              <div className="rounded-lg border border-amber-500/20 bg-amber-500/5 p-3">
+                <strong className="block text-amber-300 text-[11px] uppercase tracking-wider">European Director</strong>
+                <span className="text-slate-100 font-bold text-sm">Bishop Njila Pierick</span>
+              </div>
+
               <div className="flex items-start gap-3">
                 <MapPin className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
                 <div>
                   <strong className="block text-slate-100">Address:</strong>
                   ZRBC Europe General Secretariat<br />
-                  Via Central Campus 45, Rome, Italy
+                  Via Trecella, 24 — 20062 Cassano D&apos;Adda (Milano), Italy
                 </div>
               </div>
 
@@ -50,7 +55,9 @@ export const PublicContact: React.FC = () => {
                 <Mail className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
                 <div>
                   <strong className="block text-slate-100">Official Email:</strong>
-                  secretariat@zrbc-europe.org
+                  <a href="mailto:zionraju.italia@gmail.com" className="text-amber-300 hover:underline font-mono">
+                    zionraju.italia@gmail.com
+                  </a>
                 </div>
               </div>
 
