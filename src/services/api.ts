@@ -18,7 +18,7 @@ export const setAuthToken = (token: string | null) => {
   }
 };
 
-async function fetchJson<T>(url: string, options: RequestInit = {}): Promise<T> {
+async function fetchJson<T>(url: string, options: RequestInit = {}, retries = 2): Promise<T> {
   const token = getAuthToken();
   const headers = new Headers(options.headers || {});
   headers.set('Content-Type', 'application/json');
@@ -26,10 +26,34 @@ async function fetchJson<T>(url: string, options: RequestInit = {}): Promise<T> 
     headers.set('Authorization', `Bearer ${token}`);
   }
 
-  const res = await fetch(url, { ...options, headers });
-  const data = await res.json();
+  let res: Response;
+  try {
+    res = await fetch(url, { ...options, headers });
+  } catch (networkErr) {
+    if (retries > 0) {
+      await new Promise((r) => setTimeout(r, 900));
+      return fetchJson<T>(url, options, retries - 1);
+    }
+    throw new Error('Impossible de joindre le serveur ZRBC. Vérifiez votre connexion ou réessayez dans quelques secondes.');
+  }
+
+  const rawText = await res.text();
+  let data: any = null;
+  try {
+    data = rawText ? JSON.parse(rawText) : {};
+  } catch {
+    // Non-JSON response (e.g. proxy/gateway waking up or restarting)
+    if (retries > 0 && (res.status >= 500 || res.status === 404 || rawText.includes('The page'))) {
+      await new Promise((r) => setTimeout(r, 1000));
+      return fetchJson<T>(url, options, retries - 1);
+    }
+    throw new Error(
+      `Le serveur est momentanément en cours de démarrage (HTTP ${res.status}). Patientez quelques secondes puis réessayez.`
+    );
+  }
+
   if (!res.ok) {
-    throw new Error(data.error || `HTTP error! status: ${res.status}`);
+    throw new Error(data?.error || `Erreur serveur (HTTP ${res.status})`);
   }
   return data;
 }

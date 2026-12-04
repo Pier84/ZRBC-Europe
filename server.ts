@@ -613,6 +613,15 @@ app.get('/api/kpis', (_req: Request, res: Response) => {
   });
 });
 
+app.get('/api/health', (_req: Request, res: Response) => {
+  res.json({ ok: true, status: 'up', timestamp: new Date().toISOString() });
+});
+
+// Ensure unknown /api/* routes always return JSON instead of HTML/text fallback
+app.all('/api/*', (_req: Request, res: Response) => {
+  res.status(404).json({ ok: false, error: 'Point d’accès API introuvable.' });
+});
+
 // ----------------------------------------------------
 // VITE INTEGRATION / STATIC ASSETS
 // ----------------------------------------------------

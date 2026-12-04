@@ -282,6 +282,7 @@ export const EspaceInscrits: React.FC<EspaceInscritsProps> = ({ onOpenZoomModal 
               <input
                 type="text"
                 required
+                translate="no"
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
                 placeholder={
@@ -291,7 +292,7 @@ export const EspaceInscrits: React.FC<EspaceInscritsProps> = ({ onOpenZoomModal 
                     ? 'ZRBC-FR-NC'
                     : 'ZRBC-Root ou zionraju.italia@gmail.com'
                 }
-                className="w-full px-4 py-3 rounded-xl border border-slate-700 bg-slate-950 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:border-amber-500 transition-colors font-mono"
+                className="notranslate w-full px-4 py-3 rounded-xl border border-slate-700 bg-slate-950 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:border-amber-500 transition-colors font-mono"
               />
             </div>
 
@@ -312,9 +313,10 @@ export const EspaceInscrits: React.FC<EspaceInscritsProps> = ({ onOpenZoomModal 
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition-all disabled:opacity-50"
+              translate="no"
+              className="notranslate w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition-all disabled:opacity-50"
             >
-              {isSubmitting ? 'Vérification sécurisée...' : 'SE CONNECTER'}
+              <span>{isSubmitting ? 'Vérification sécurisée...' : 'SE CONNECTER'}</span>
             </button>
 
             {loginTab === 'student' && (

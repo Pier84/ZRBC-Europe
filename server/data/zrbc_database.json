@@ -28994,6 +28994,28 @@
   "governance_meetings": [],
   "audit_logs": [
     {
+      "id": "AUD-7383",
+      "timestamp": "2026-12-04 18:42:37",
+      "actor": "NJILA PIERICK (ZRBC-FR-009)",
+      "role": "student",
+      "action": "Première connexion - changement de mot de passe requis",
+      "objectType": "Session",
+      "objectId": "ZRBC-FR-009",
+      "ipAddress": "127.0.0.1",
+      "securityStatus": "Success"
+    },
+    {
+      "id": "AUD-8208",
+      "timestamp": "2026-12-04 18:41:08",
+      "actor": "NJILA PIERICK (ZRBC-FR-009)",
+      "role": "student",
+      "action": "Première connexion - changement de mot de passe requis",
+      "objectType": "Session",
+      "objectId": "ZRBC-FR-009",
+      "ipAddress": "127.0.0.1",
+      "securityStatus": "Success"
+    },
+    {
       "id": "AUD-9837",
       "timestamp": "2026-12-04 06:57:49",
       "actor": "Secrétariat Général ZRBC Europe (ZRBC-Root)",

@@ -278,7 +278,10 @@ class DatabaseEngine {
   }
 
   public findUserByIdentifier(identifier: string): UserAccount | undefined {
-    const clean = identifier.trim().toLowerCase();
+    const clean = identifier
+      .trim()
+      .replace(/[\u2010-\u2015\u2212]/g, '-')
+      .toLowerCase();
     return this.data.users.find(
       (u) =>
         String(u.username || '').toLowerCase() === clean ||
